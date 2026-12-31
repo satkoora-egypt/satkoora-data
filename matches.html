@@ -97,5 +97,27 @@ const before=all.map(e=>e.idEvent).join(',');
 all.sort((a,b)=>status(b)[1]-status(a)[1]||rank(a)-rank(b)||(a.strLeague||'').localeCompare(b.strLeague||'')||(a.strTimestamp||'').localeCompare(b.strTimestamp||''));
 if(all.map(e=>e.idEvent).join(',')!==before)draw();
 },800);
+</script><script>
+load=async function(){
+let d=cairoDate(off).replaceAll('-','');
+$('list').innerHTML='<div class="empty">بيحمل ماتشات العالم...</div>';
+try{
+let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d+'&limit=1000');
+let j=await r.json();
+all=(j.events||[]).map(e=>{
+let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away');
+let st=c.status.type.state;
+return{idEvent:e.id,strLeague:(e.league&&e.league.name)||(c.league&&c.league.name)||'مباريات اليوم',strHomeTeam:h.team.displayName,strAwayTeam:a.team.displayName,intHomeScore:st=='pre'?null:h.score,intAwayScore:st=='pre'?null:a.score,strStatus:st=='post'?'FT':st=='in'?'LIVE':'NS',strTimestamp:e.date.slice(0,19).replace('T',' ')};
+});
+const P=['Egyptian','Premier League','LaLiga','Serie A','Bundesliga','Ligue 1','Champions League','Europa League','Saudi','Morocco','Tunisia','Algeria'];
+const rank=e=>{let i=P.findIndex(p=>e.strLeague.includes(p));return i<0?99:i};
+const live=e=>e.strStatus=='LIVE'?0:e.strStatus=='NS'?1:2;
+all.sort((a,b)=>live(a)-live(b)||rank(a)-rank(b)||a.strLeague.localeCompare(b.strLeague)||a.strTimestamp.localeCompare(b.strTimestamp));
+draw();
+}catch(err){$('list').innerHTML='<div class="empty">حصلت مشكلة في التحميل، جرّب تاني</div>';}
+};
+let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()=='بكره');
+if(b){let n=b.cloneNode(true);n.textContent='بعد بكره';n.classList.remove('on','active');n.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on','active'));n.classList.add('on','active');go(2);};b.after(n);}
+load();
 </script></body>
 </html>
