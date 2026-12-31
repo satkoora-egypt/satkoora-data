@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القنوات</title></head>
+<body style="font-family:sans-serif;background:#0b1526;color:#fff;margin:0;padding:16px 16px 90px">
+<h2 id="t">📺 القنوات</h2>
+<input id="q" placeholder="ابحث..." style="width:100%;padding:12px;border-radius:10px;border:0;box-sizing:border-box;margin-bottom:12px">
+<div id="list">جاري التحميل...</div>
+<script>
+let freq=location.pathname.includes('frequencies');
+if(freq){document.title='الترددات';document.getElementById('t').textContent='📡 الترددات';}
+let items=[];
+function walk(o){if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o=='object'){let vals=Object.values(o);if(vals.some(v=>typeof v!='object'))items.push(o);vals.forEach(walk);}}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(j=>{
+walk(j);
+items=items.filter(o=>{let s=JSON.stringify(o).toLowerCase();return freq?/freq|تردد|symbol|polar/.test(s):!/lyngsat|source/.test(s)&&(o.name||o.channel||o.title||o.name_ar);});
+render('');
+});
+function render(q){let h='';items.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())).slice(0,500).forEach(o=>{
+let title=o.name_ar||o.name||o.channel||o.title||'';
+let rest=Object.entries(o).filter(([k,v])=>typeof v!='object'&&!['name','name_ar','channel','title','url'].includes(k)).map(([k,v])=>k+': '+v).join(' • ');
+h+='<div style="background:#fff;color:#111;border-radius:10px;padding:12px;margin:8px 0"><b>'+title+'</b><div style="color:#555;font-size:13px;margin-top:4px">'+rest+'</div></div>';});
+document.getElementById('list').innerHTML=h||'لا توجد نتائج';}
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+let nav=document.createElement('div');
+nav.innerHTML='<a href="index.html">🏠<br>الرئيسية</a><a href="matches.html">⚽<br>المباريات</a><a href="channels.html">📺<br>القنوات</a><a href="frequencies.html">📡<br>الترددات</a>';
+nav.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#0f1c33;display:flex;justify-content:space-around;padding:10px 0;text-align:center;font-size:13px';
+nav.querySelectorAll('a').forEach(a=>a.style.cssText='color:#fff;text-decoration:none;line-height:1.6');
+document.body.appendChild(nav);
+</script></body></html>
