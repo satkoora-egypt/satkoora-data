@@ -28,7 +28,7 @@ def main() -> int:
             assert c["polarization"] in ("H", "V"), f"polarization {c['id']}"
         if c.get("symbolRate") is not None:
             assert c["symbolRate"] > 0, f"symbolRate {c['id']}"
-        enc_type = c.get("encryptionType", "Other" if c["encrypted"] else "Free")
+        enc_type = c.get("encryptionType", "Other" if c.get("encrypted")  else "Free")
         assert enc_type in ("Free", "BISS", "PowerVu", "Other"), f"encryptionType {c['id']}"
         assert c.get("encrypted")!= (enc_type == "Free"), f"encryption mismatch {c['id']}"
     match_ids = [m["id"] for m in data["matches"]]
