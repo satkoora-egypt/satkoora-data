@@ -1,22 +1,21 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القنوات</title></head>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سات كورة</title></head>
 <body style="font-family:sans-serif;background:#0b1526;color:#fff;margin:0;padding:16px 16px 90px">
-<h2 id="t">📺 القنوات</h2>
+<h2 id="t"></h2>
 <input id="q" placeholder="ابحث..." style="width:100%;padding:12px;border-radius:10px;border:0;box-sizing:border-box;margin-bottom:12px">
 <div id="list">جاري التحميل...</div>
 <script>
 let freq=location.pathname.includes('frequencies');
-if(freq){document.title='الترددات';document.getElementById('t').textContent='📡 الترددات';}
-let items=[];
-function walk(o){if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o=='object'){let vals=Object.values(o);if(vals.some(v=>typeof v!='object'))items.push(o);vals.forEach(walk);}}
-fetch('data.json?v='+Date.now()).then(r=>r.json()).then(j=>{
-walk(j);
-items=items.filter(o=>{let s=JSON.stringify(o).toLowerCase();return freq?/freq|تردد|symbol|polar/.test(s):!/lyngsat|source/.test(s)&&(o.name||o.channel||o.title||o.name_ar);});
-render('');
-});
-function render(q){let h='';items.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())).slice(0,500).forEach(o=>{
-let title=o.name_ar||o.name||o.channel||o.title||'';
-let rest=Object.entries(o).filter(([k,v])=>typeof v!='object'&&!['name','name_ar','channel','title','url'].includes(k)).map(([k,v])=>k+': '+v).join(' • ');
-h+='<div style="background:#fff;color:#111;border-radius:10px;padding:12px;margin:8px 0"><b>'+title+'</b><div style="color:#555;font-size:13px;margin-top:4px">'+rest+'</div></div>';});
+document.getElementById('t').textContent=freq?'📡 الترددات':'📺 القنوات';
+let items=[],sats={};
+function walk(o){if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o=='object'){if(o.id&&o.name&&o.position)sats[o.id]=o.name;if(o.satelliteId&&o.frequency)items.push(o);Object.values(o).forEach(walk);}}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(j=>{walk(j);render('');});
+function card(title,sub){return '<div style="background:#fff;color:#111;border-radius:10px;padding:12px;margin:8px 0"><b>'+title+'</b><div style="color:#555;font-size:13px;margin-top:4px;line-height:1.8">'+sub+'</div></div>';}
+function render(q){q=q.toLowerCase();let h='';
+if(!freq){items.filter(o=>JSON.stringify(o).toLowerCase().includes(q)).forEach(o=>{
+h+=card(o.name,(sats[o.satelliteId]||o.satelliteId)+' • '+o.frequency+' '+(o.polarization||'')+' • '+(o.symbolRate||'')+'<br>'+(o.quality||'')+' • '+(o.encryption||'')+' • '+(o.category||''));});}
+else{let g={};items.forEach(o=>{let k=o.satelliteId+'|'+o.frequency+'|'+o.polarization+'|'+o.symbolRate;(g[k]=g[k]||[]).push(o.name);});
+Object.entries(g).filter(([k,v])=>(k+v.join()).toLowerCase().includes(q)).forEach(([k,v])=>{let p=k.split('|');
+h+=card(p[1]+' '+p[2]+' '+p[3],(sats[p[0]]||p[0])+'<br>'+v.join('، '));});}
 document.getElementById('list').innerHTML=h||'لا توجد نتائج';}
 document.getElementById('q').addEventListener('input',e=>render(e.target.value));
 let nav=document.createElement('div');
