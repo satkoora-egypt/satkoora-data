@@ -176,5 +176,28 @@ document.getElementById('list').innerHTML=html||'<div class="msg">لا توجد 
 }
 myLoad();setInterval(myLoad,60000);
 document.addEventListener('click',function(e){if(e.target.tagName=='BUTTON')setTimeout(myLoad,300);});
-</script></body>
+</script><script>
+async function myLoad2(){
+let d=cairoDate(off).replaceAll('-','');
+let L=[['egy.1','الدوري المصري'],['eng.1','الدوري الإنجليزي'],['esp.1','الدوري الإسباني'],['ita.1','الدوري الإيطالي'],['ger.1','الدوري الألماني'],['fra.1','الدوري الفرنسي'],['uefa.champions','دوري أبطال أوروبا'],['uefa.europa','الدوري الأوروبي'],['ksa.1','الدوري السعودي'],['mar.1','الدوري المغربي'],['tun.1','الدوري التونسي'],['alg.1','الدوري الجزائري'],['uae.1','الدوري الإماراتي'],['qat.1','الدوري القطري'],['eng.2','تشامبيونشيب'],['ned.1','الدوري الهولندي'],['por.1','الدوري البرتغالي'],['tur.1','الدوري التركي'],['sco.1','الدوري الاسكتلندي'],['bel.1','الدوري البلجيكي'],['usa.1','الدوري الأمريكي'],['mex.1','الدوري المكسيكي'],['bra.1','الدوري البرازيلي'],['arg.1','الدوري الأرجنتيني']];
+let all2=[];
+await Promise.all(L.map(async(x,i)=>{
+try{let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+x[0]+'/scoreboard?dates='+d);let j=await r.json();
+(j.events||[]).forEach(e=>{let c=e.competitions[0],h=c.competitors.find(y=>y.homeAway=='home'),a=c.competitors.find(y=>y.homeAway=='away');
+all2.push({lg:x[1],rank:i,h:h.team.displayName,a:a.team.displayName,hs:h.score,as:a.score,st:c.status.type.state,ts:e.date});});}catch(e){}
+}));
+const live=e=>e.st=='in'?0:e.st=='pre'?1:2;
+all2.sort((a,b)=>live(a)-live(b)||a.rank-b.rank||a.ts.localeCompare(b.ts));
+let html='',last='';
+all2.forEach(e=>{
+if(e.lg!=last){last=e.lg;html+='<div style="background:#1b2a4a;color:#fff;padding:10px 14px;font-weight:bold;border-radius:10px;margin:14px 0 8px">'+last+'</div>';}
+let t=new Date(e.ts).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+let mid=e.st=='in'?'<b style="color:red">'+e.hs+' - '+e.as+'<br>مباشر</b>':e.st=='post'?'<b>'+e.hs+' - '+e.as+'<br>انتهت</b>':'<b>'+t+'</b>';
+html+='<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;padding:12px;border-radius:10px;margin:6px 0;text-align:center"><div style="flex:1">'+e.h+'</div><div style="min-width:90px">'+mid+'</div><div style="flex:1">'+e.a+'</div></div>';
+});
+document.getElementById('list').innerHTML=html||'<div class="msg">لا توجد مباريات في البطولات دي</div>';
+}
+myLoad2();setInterval(myLoad2,20000);
+document.addEventListener('click',function(e){if(e.target.tagName=='BUTTON')setTimeout(myLoad2,400);});
+</script>/body>
 </html>
