@@ -79,5 +79,14 @@ draw();
 $('q').oninput=draw;load();
 setInterval(()=>{if(off==0)load()},60000);
 </script>
-</body>
+<script>
+const oldDraw=draw;
+draw=function(){
+const P=['Egyptian','English Premier','Spanish La Liga','Italian Serie A','German Bundesliga','French Ligue 1','UEFA Champions','UEFA Europa','Saudi','Moroccan','Tunisian','Algerian'];
+const rank=e=>{let i=P.findIndex(p=>(e.strLeague||'').includes(p));return i<0?99:i};
+all.sort((a,b)=>status(b)[1]-status(a)[1]||rank(a)-rank(b)||(a.strLeague||'').localeCompare(b.strLeague||'')||(a.strTimestamp||'').localeCompare(b.strTimestamp||''));
+oldDraw();
+};
+if(all.length)draw();
+</script></body>
 </html>
