@@ -30,7 +30,7 @@ def main() -> int:
             assert c["symbolRate"] > 0, f"symbolRate {c['id']}"
         enc_type = c.get("encryptionType", "Other" if c["encrypted"] else "Free")
         assert enc_type in ("Free", "BISS", "PowerVu", "Other"), f"encryptionType {c['id']}"
-        assert c["encrypted"] != (enc_type == "Free"), f"encryption mismatch {c['id']}"
+        assert c.get("encrypted")!= (enc_type == "Free"), f"encryption mismatch {c['id']}"
     match_ids = [m["id"] for m in data["matches"]]
     assert len(match_ids) == len(set(match_ids)), "duplicate match id"
     for m in data["matches"]:
