@@ -11,8 +11,13 @@ header h1{margin:0;font-size:42px}
 header h1 span{color:#22c55e}
 header p{color:#dbeafe}
 .container{max-width:900px;margin:auto;padding:20px}
-.card{background:#0f2745;border:1px solid #1d4e79;border-radius:16px;padding:22px;margin:15px 0}
+.card{display:block;text-decoration:none;color:#fff;background:#0f2745;border:1px solid #1d4e79;border-radius:16px;padding:22px;margin:15px 0}
 .card h2{margin-top:0;color:#4ade80}
+section{background:#0f2745;border:1px solid #1d4e79;border-radius:16px;padding:22px;margin:25px 0}
+section h2{margin-top:0;color:#4ade80}
+.sat{display:flex;justify-content:space-between;background:#07182e;border-radius:12px;padding:15px;margin:10px 0}
+.sat b{color:#fff}
+.sat span{color:#4ade80;direction:ltr}
 footer{text-align:center;padding:25px;color:#94a3b8}
 </style>
 </head>
@@ -22,22 +27,28 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <p>كل الماتشات.. كل الترددات.. في مكان واحد</p>
 </header>
 <div class="container">
-<div class="card">
-<h2>⚽ الماتشات</h2>
-<p>مواعيد المباريات والقنوات الناقلة.</p>
-</div>
-<div class="card">
-<h2>📡 الترددات</h2>
-<p>ابحث بالتردد أو اسم القناة أو القمر.</p>
-</div>
-<div class="card">
+<a class="card" href="#matches"><h2>⚽ الماتشات</h2><p>مواعيد المباريات والقنوات الناقلة.</p></a>
+<a class="card" href="#frequencies"><h2>📡 الترددات</h2><p>ابحث بالتردد أو اسم القناة أو القمر.</p></a>
+<a class="card" href="#satellites"><h2>🛰️ الأقمار</h2><p>اختر القمر لعرض قنواته الرياضية.</p></a>
+<a class="card" href="#keys"><h2>🔑 الشفرات</h2><p>آخر تحديثات شفرات BISS للقنوات الرياضية.</p></a>
+
+<section id="satellites">
 <h2>🛰️ الأقمار</h2>
-<p>نايل سات، عرب سات، هوت بيرد، أسترا وغيرهم.</p>
-</div>
-<div class="card">
-<h2>🔑 الشفرات</h2>
-<p>آخر تحديثات شفرات BISS للقنوات الرياضية.</p>
-</div>
+<div class="sat"><b>هسباسات</b><span>30.0°W</span></div>
+<div class="sat"><b>نايل سات</b><span>7.0°W</span></div>
+<div class="sat"><b>يوتلسات</b><span>8.0°W</span></div>
+<div class="sat"><b>عاموس</b><span>4.0°W</span></div>
+<div class="sat"><b>هوت بيرد</b><span>13.0°E</span></div>
+<div class="sat"><b>أسترا</b><span>19.2°E</span></div>
+<div class="sat"><b>بدر</b><span>26.0°E</span></div>
+<div class="sat"><b>هيلاس سات</b><span>39.0°E</span></div>
+<div class="sat"><b>تركسات</b><span>42.0°E</span></div>
+<div class="sat"><b>ياه سات</b><span>52.5°E</span></div>
+</section>
+
+<section id="matches"><h2>⚽ الماتشات</h2><p>قريباً: مواعيد المباريات والقنوات الناقلة.</p></section>
+<section id="frequencies"><h2>📡 الترددات</h2><p>قريباً: ترددات القنوات الرياضية على كل قمر.</p></section>
+<section id="keys"><h2>🔑 الشفرات</h2><p>قريباً: شفرات BISS المحدثة.</p></section>
 </div>
 <footer>SatKoora © 2026</footer>
 </body>
