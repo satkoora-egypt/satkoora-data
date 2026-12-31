@@ -33,7 +33,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <script>
 let channels=[],sats={},current="الكل";
 fetch("data.json?v="+Date.now()).then(r=>r.json()).then(data=>{
-(data.satellites||[]).forEach(s=>{sats[s.id]=(s.name_ar||s.id)+" "+Math.abs(s.orbitDeg)+(s.orbitDeg<0?" شرق":" غرب");});
+(data.satellites||[]).forEach(s=>{sats[s.id]=(s.name_ar||s.id)+" "+Math.abs(s.orbitDeg)+(s.orbitDeg<0?" غرب":" شرق");});
 channels=(data.channels||[]).map(c=>({...c,sat:sats[c.satelliteId]||c.satelliteId,freq:c.frequency+" "+c.polarization+" "+c.symbolRate}));
 const names=["الكل",...new Set(channels.map(c=>c.sat))];
 document.getElementById("filters").innerHTML=names.map(n=>"<button class='"+(n===current?"active":"")+"' onclick=\"setSat('"+n+"')\">"+n+"</button>").join("");
