@@ -12,6 +12,9 @@ header h1 span{color:#22c55e}
 header p{color:#dbeafe}
 .container{max-width:900px;margin:auto;padding:20px}
 input{width:100%;box-sizing:border-box;padding:16px;border-radius:14px;border:1px solid #1d4e79;background:#0f2745;color:#fff;font-size:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#0f2745;color:#fff;border:1px solid #1d4e79}
+.filters button.active{background:#22c55e;color:#052e16}
 section{background:#0f2745;border:1px solid #1d4e79;border-radius:16px;padding:22px;margin:25px 0}
 section h2{margin-top:0;color:#4ade80}
 .channel{background:#07182e;border-radius:12px;padding:16px;margin:12px 0}
@@ -29,6 +32,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 </header>
 <div class="container">
 <input id="search" placeholder="ابحث عن قناة أو تردد أو قمر...">
+<div class="filters" id="filters"></div>
 <div id="list"></div>
 </div>
 <footer>SatKoora © 2026<br>آخر تحديث للبيانات: 31 ديسمبر 2026</footer>
@@ -54,9 +58,13 @@ const data=[
 {sat:"بدر 26 شرق",name:"الكويت الرياضية + بلس",freq:"12523 H 27500",fec:"2/3",system:"DVB-S2",enc:"مفتوحة"},
 {sat:"بدر 26 شرق",name:"الشارقة الرياضية 1-2",freq:"11823 V 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"}
 ];
+let currentSat="الكل";
+const sats=["الكل",...new Set(data.map(x=>x.sat))];
+document.getElementById("filters").innerHTML=sats.map(s=>"<button class='"+(s===currentSat?"active":"")+"' onclick=\"setSat('"+s+"')\">"+s+"</button>").join("");
+function setSat(s){currentSat=s;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent===s));show(document.getElementById("search").value);}
 function show(q=""){
 let html="",last="";
-data.filter(x=>(x.sat+x.name+x.freq).toLowerCase().includes(q.toLowerCase())).forEach(x=>{
+data.filter(x=>(currentSat==="الكل"||x.sat===currentSat)&&(x.sat+x.name+x.freq).toLowerCase().includes(q.toLowerCase())).forEach(x=>{
 if(x.sat!==last){if(last)html+="</section>";html+="<section><h2>🛰️ "+x.sat+"</h2>";last=x.sat;}
 html+="<div class='channel'><h3>"+x.name+"</h3><div class='freq'>"+x.freq+"</div><p class='meta'>FEC: "+x.fec+"<br>النظام: "+x.system+"<br>التشفير: "+x.enc+"</p><button onclick=\"navigator.clipboard.writeText('"+x.freq+"');this.textContent='اتنسخ ✓'\">نسخ التردد</button></div>";
 });
