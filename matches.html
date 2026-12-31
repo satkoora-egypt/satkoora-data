@@ -88,5 +88,14 @@ all.sort((a,b)=>status(b)[1]-status(a)[1]||rank(a)-rank(b)||(a.strLeague||'').lo
 oldDraw();
 };
 if(all.length)draw();
-</script></body>
+</script><script>
+setInterval(()=>{
+if(typeof all=='undefined'||!all.length)return;
+const P=['Egyptian','English Premier','Spanish La Liga','Italian Serie A','German Bundesliga','French Ligue 1','UEFA Champions','UEFA Europa','Saudi','Moroccan','Tunisian','Algerian'];
+const rank=e=>{let i=P.findIndex(p=>(e.strLeague||'').includes(p));return i<0?99:i};
+const before=all.map(e=>e.idEvent).join(',');
+all.sort((a,b)=>status(b)[1]-status(a)[1]||rank(a)-rank(b)||(a.strLeague||'').localeCompare(b.strLeague||'')||(a.strTimestamp||'').localeCompare(b.strTimestamp||''));
+if(all.map(e=>e.idEvent).join(',')!==before)draw();
+},800);
+</script>/body>
 </html>
