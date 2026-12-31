@@ -45,7 +45,7 @@ function show(q){
 let html="",last="";
 channels.filter(c=>(current==="الكل"||c.sat===current)&&(c.sat+c.name+c.freq).toLowerCase().includes(q.toLowerCase())).forEach(c=>{
 if(c.sat!==last){if(last)html+="</section>";html+="<section><h2>🛰️ "+c.sat+"</h2>";last=c.sat;}
-html+="<div class='channel'><h3>"+c.name+"</h3><div class='freq'>"+c.freq+"</div><p class='meta'>FEC: "+(c.fec||"-")+"<br>النظام: "+(c.system||"-")+"<br>التشفير: "+(c.encryption||"-")+"</p><button onclick=\"navigator.clipboard.writeText('"+c.freq+"');this.textContent='اتنسخ ✓'\">نسخ التردد</button></div>";
+html+="<div class='channel'><h3 dir='auto'> "+c.name+"</h3><div class='freq'>"+c.freq+"</div><p class='meta'>FEC: "+(c.fec||"-")+"<br>النظام: "+(c.system||"-")+"<br>التشفير: "+(c.encryption||"-")+"</p><button onclick=\"navigator.clipboard.writeText('"+c.freq+"');this.textContent='اتنسخ ✓'\">نسخ التردد</button></div>";
 });
 if(last)html+="</section>";
 document.getElementById("list").innerHTML=html||"<section>لا توجد نتائج</section>";
