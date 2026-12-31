@@ -117,7 +117,7 @@ def slug(t):
  t=re.sub(r"[^a-z0-9]+","-",t.lower()).strip("-"); return t or "channel"
 def main():
  data=json.loads(DATA.read_text(encoding="utf-8"))
- by={s.get("position"):s.get("id") for s in data.get("satellites",[])}
+ by={s.get("orbitDeg"):s.get("id") for s in data.get("satellites",[])}
  out=[]
  for i,(pos,name,freq,fec,system,enc,lang) in enumerate(C,1):
   sid=by.get(pos)
