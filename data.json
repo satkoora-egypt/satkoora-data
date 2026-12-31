@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 8,
-    "updatedAt": "2026-12-31T15:48:12+02:00",
+    "version": 9,
+    "updatedAt": "2026-12-31T17:36:11+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2026-12-31T14:40:34.811360+00:00",
+    "lastUpdated": "2026-12-31T15:36:14.145382+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,14 +1817,14 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2573451",
-      "home_ar": "Al-Kholood",
-      "home_en": "Al-Kholood",
-      "away_ar": "Al-Hazem",
-      "away_en": "Al-Hazem",
+      "id": "tsdb-2573448",
+      "home_ar": "Al-Ittihad",
+      "home_en": "Al-Ittihad",
+      "away_ar": "Al-Taawoun",
+      "away_en": "Al-Taawoun",
       "tournament_ar": "الدوري السعودي",
       "tournament_en": "Saudi Pro League",
-      "kickoff": "2026-12-31T17:10:00+02:00",
+      "kickoff": "2026-12-31T19:00:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2026-12-31",
       "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2026-12-31"
