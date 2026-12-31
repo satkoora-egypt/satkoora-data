@@ -238,3 +238,13 @@ document.getElementById('list').innerHTML=html||'<div class="msg">لا توجد 
 finalLoad();setInterval(finalLoad,30000);
 document.addEventListener('click',function(e){if(e.target.tagName=='BUTTON')setTimeout(finalLoad,400);});
 </script>
+<script>
+document.body.style.paddingBottom='80px';
+let nav=document.createElement('div');
+nav.innerHTML='<a href="index.html">🏠<br>الرئيسية</a><a href="matches.html" style="color:#22c55e">⚽<br>المباريات</a><a href="channels.html">📺<br>القنوات</a><a href="frequencies.html">📡<br>الترددات</a>';
+nav.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#0f1c33;display:flex;justify-content:space-around;padding:10px 0;z-index:999;text-align:center;font-size:13px';
+nav.querySelectorAll('a').forEach(a=>a.style.cssText='color:#fff;text-decoration:none;line-height:1.6');
+document.body.appendChild(nav);
+let inp=document.querySelector('input');
+if(inp)inp.addEventListener('input',function(){let q=this.value.trim();document.querySelectorAll('#list > div').forEach(d=>{d.style.display=!q||d.textContent.includes(q)?'':'none';});});
+</script>
