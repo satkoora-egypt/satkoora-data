@@ -7,9 +7,7 @@
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#07182e;color:#fff}
 header{padding:35px 20px;text-align:center;background:linear-gradient(135deg,#07182e,#0b5cad)}
-header h1{margin:0;font-size:42px}
-header h1 span{color:#22c55e}
-header p{color:#dbeafe}
+header h1{margin:0;font-size:42px}header h1 span{color:#22c55e}header p{color:#dbeafe}
 .container{max-width:900px;margin:auto;padding:20px}
 input{width:100%;box-sizing:border-box;padding:16px;border-radius:14px;border:1px solid #1d4e79;background:#0f2745;color:#fff;font-size:18px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
@@ -18,66 +16,40 @@ input{width:100%;box-sizing:border-box;padding:16px;border-radius:14px;border:1p
 section{background:#0f2745;border:1px solid #1d4e79;border-radius:16px;padding:22px;margin:25px 0}
 section h2{margin-top:0;color:#4ade80}
 .channel{background:#07182e;border-radius:12px;padding:16px;margin:12px 0}
-.channel h3{margin:0 0 8px}
-.freq{direction:ltr;text-align:left;color:#4ade80;font-size:20px;font-weight:bold}
+.channel h3{margin:0 0 8px}.freq{direction:ltr;text-align:left;color:#4ade80;font-size:20px;font-weight:bold}
 .meta{color:#cbd5e1;line-height:1.8}
 button{background:#22c55e;color:#052e16;border:0;border-radius:10px;padding:10px 18px;font-weight:bold}
 footer{text-align:center;padding:25px;color:#94a3b8}
 </style>
 </head>
 <body>
-<header>
-<h1>Sat<span>Koora</span></h1>
-<p>كل الماتشات.. كل الترددات.. في مكان واحد</p>
-</header>
+<header><h1>Sat<span>Koora</span></h1><p>كل الماتشات.. كل الترددات.. في مكان واحد</p></header>
 <div class="container">
 <input id="search" placeholder="ابحث عن قناة أو تردد أو قمر...">
 <div class="filters" id="filters"></div>
-<div id="list"></div>
+<div id="list"><section>جاري تحميل القنوات...</section></div>
 </div>
-<footer>SatKoora © 2026<br>آخر تحديث للبيانات: 31 ديسمبر 2026</footer>
+<footer id="foot">SatKoora © 2026</footer>
 <script>
-const data=[
-{sat:"هسباسات 30 غرب",name:"DAZN Portugal 1-5 + SPORT TV+",freq:"12399 H 27500",fec:"3/4",system:"DVB-S2 8PSK",enc:"Nagravision 3"},
-{sat:"هسباسات 30 غرب",name:"SPORT TV 1-7 + Benfica TV",freq:"12360 H 27500",fec:"3/4",system:"DVB-S2 8PSK",enc:"Nagravision 3"},
-{sat:"هسباسات 30 غرب",name:"RTP 1-3 + Porto Canal",freq:"12130 H 27500",fec:"3/4",system:"DVB-S2 8PSK",enc:"Nagravision 3"},
-{sat:"نايل سات 7 غرب",name:"ON Sport HD + Max + Plus",freq:"11977 V 27500",fec:"5/6",system:"DVB-S",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"ON Sport SD + Max + Plus",freq:"12015 V 27500",fec:"5/6",system:"DVB-S",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"الكأس 1-4",freq:"11919 H 27500",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"أبوظبي الرياضية 1-2 + ياس",freq:"11411 H 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"دبي الرياضية 1-2",freq:"12418 H 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"الأهلي HD",freq:"11747 V 27500",fec:"5/6",system:"DVB-S",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"الزمالك",freq:"12092 V 27500",fec:"5/6",system:"DVB-S",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"نايل سبورت",freq:"11842 H 27500",fec:"5/6",system:"DVB-S",enc:"مفتوحة"},
-{sat:"نايل سات 7 غرب",name:"beIN Sports المفتوحة",freq:"11054 H 27500",fec:"2/3",system:"DVB-S",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"ثمانية 1-3",freq:"11919 H 27500",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"السعودية الرياضية 1-4",freq:"12149 H 27500",fec:"5/6",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"الكأس 1-4",freq:"12245 V 27500",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"أبوظبي الرياضية 1-2 + ياس",freq:"11804 H 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"دبي الرياضية 1-2",freq:"12130 V 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"الكويت الرياضية + بلس",freq:"12523 H 27500",fec:"2/3",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"بدر 26 شرق",name:"الشارقة الرياضية 1-2",freq:"11823 V 30000",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"هوت بيرد 13 شرق",name:"Sportitalia SoloCalcio HD",freq:"11179 H 27500",fec:"2/3",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"هوت بيرد 13 شرق",name:"Rai Sport HD",freq:"11013 H 29900",fec:"3/4",system:"DVB-S2",enc:"Nagravision 3 / tivùsat"},
-{sat:"هوت بيرد 13 شرق",name:"الرياضية المغربية Arryadia",freq:"10873 V 27500",fec:"3/4",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"هوت بيرد 13 شرق",name:"WedoTV Sports",freq:"10775 H 29900",fec:"2/3",system:"DVB-S2",enc:"مفتوحة"},
-{sat:"هوت بيرد 13 شرق",name:"Eurosport 1-2 HD",freq:"11334 H 27500",fec:"3/4",system:"DVB-S2",enc:"مشفرة"},
-{sat:"هوت بيرد 13 شرق",name:"TVP Sport HD",freq:"11449 H 27500",fec:"5/6",system:"DVB-S2",enc:"مشفرة CANAL+ Polska"}
-];
-let currentSat="الكل";
-const sats=["الكل",...new Set(data.map(x=>x.sat))];
-document.getElementById("filters").innerHTML=sats.map(s=>"<button class='"+(s===currentSat?"active":"")+"' onclick=\"setSat('"+s+"')\">"+s+"</button>").join("");
-function setSat(s){currentSat=s;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent===s));show(document.getElementById("search").value);}
-function show(q=""){
+let channels=[],sats={},current="الكل";
+fetch("data.json?v="+Date.now()).then(r=>r.json()).then(data=>{
+(data.satellites||[]).forEach(s=>{sats[s.id]=(s.name||s.id)+" "+Math.abs(s.position)+(s.position<0?" غرب":" شرق");});
+channels=(data.channels||[]).map(c=>({...c,sat:sats[c.satelliteId]||c.satelliteId,freq:c.frequency+" "+c.polarization+" "+c.symbolRate}));
+const names=["الكل",...new Set(channels.map(c=>c.sat))];
+document.getElementById("filters").innerHTML=names.map(n=>"<button class='"+(n===current?"active":"")+"' onclick=\"setSat('"+n+"')\">"+n+"</button>").join("");
+if(data.meta&&data.meta.lastUpdated)document.getElementById("foot").innerHTML="SatKoora © 2026<br>آخر تحديث: "+new Date(data.meta.lastUpdated).toLocaleDateString("ar-EG");
+show("");
+}).catch(()=>{document.getElementById("list").innerHTML="<section>مش قادر أحمّل البيانات، حدّث الصفحة</section>";});
+function setSat(n){current=n;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent===n));show(document.getElementById("search").value);}
+function show(q){
 let html="",last="";
-data.filter(x=>(currentSat==="الكل"||x.sat===currentSat)&&(x.sat+x.name+x.freq).toLowerCase().includes(q.toLowerCase())).forEach(x=>{
-if(x.sat!==last){if(last)html+="</section>";html+="<section><h2>🛰️ "+x.sat+"</h2>";last=x.sat;}
-html+="<div class='channel'><h3>"+x.name+"</h3><div class='freq'>"+x.freq+"</div><p class='meta'>FEC: "+x.fec+"<br>النظام: "+x.system+"<br>التشفير: "+x.enc+"</p><button onclick=\"navigator.clipboard.writeText('"+x.freq+"');this.textContent='اتنسخ ✓'\">نسخ التردد</button></div>";
+channels.filter(c=>(current==="الكل"||c.sat===current)&&(c.sat+c.name+c.freq).toLowerCase().includes(q.toLowerCase())).forEach(c=>{
+if(c.sat!==last){if(last)html+="</section>";html+="<section><h2>🛰️ "+c.sat+"</h2>";last=c.sat;}
+html+="<div class='channel'><h3>"+c.name+"</h3><div class='freq'>"+c.freq+"</div><p class='meta'>FEC: "+(c.fec||"-")+"<br>النظام: "+(c.system||"-")+"<br>التشفير: "+(c.encryption||"-")+"</p><button onclick=\"navigator.clipboard.writeText('"+c.freq+"');this.textContent='اتنسخ ✓'\">نسخ التردد</button></div>";
 });
 if(last)html+="</section>";
 document.getElementById("list").innerHTML=html||"<section>لا توجد نتائج</section>";
 }
-show();
 document.getElementById("search").oninput=e=>show(e.target.value);
 </script>
 </body>
