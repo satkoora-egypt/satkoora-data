@@ -18,4 +18,66 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2b3b5c;backgr
 .team{text-align:center;font-size:14px;line-height:1.5}.team img{width:42px;height:42px;object-fit:contain;display:block;margin:auto}
 .mid{text-align:center}.score{font-size:22px;font-weight:bold;direction:ltr}.time{color:#facc15;font-weight:bold}
 .st{font-size:12px;color:#a7b4c8;margin-top:3px}.live{color:#f87171;font-weight:bold}
-.msg{text-align:center;padding:35px 10px;color:#c
+.msg{text-align:center;padding:35px 10px;color:#c</style>
+</head>
+<body>
+<header>
+<h1>⚽ ماتشات اليوم</h1>
+<div class="sub" id="dateTxt"></div>
+<div class="nav">
+<button onclick="go(-1)" id="b-1">امبارح</button>
+<button onclick="go(0)" id="b0">النهارده</button>
+<button onclick="go(1)" id="b1">بكره</button>
+<a href="index.html"><button>📡 الترددات</button></a>
+</div>
+</header>
+<div class="wrap">
+<input id="q" placeholder="ابحث عن فريق أو بطولة...">
+<div id="list"><div class="msg">جاري تحميل الماتشات...</div></div>
+</div>
+<script>
+let off=0,all=[];
+const $=id=>document.getElementById(id);
+function cairoDate(o){let d=new Date(Date.now()+o*864e5);return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(d)}
+function go(o){off=o;load()}function status(e){
+let s=(e.strStatus||'NS').toUpperCase();
+if(['1H','2H','LIVE','ET'].includes(s))return['🔴 مباشر '+(e.strProgress?e.strProgress+"'":''),1];
+if(s=='HT')return['استراحة',1];
+if(['FT','AET','PEN'].includes(s))return['انتهت',0];
+if(s=='PST')return['اتأجلت',0];
+if(s=='CANC')return['اتلغت',0];
+return['لسه مابدأتش',0];
+}
+function time(e){
+if(!e.strTimestamp)return e.strTime||'';
+let d=new Date(e.strTimestamp.replace(' ','T')+'Z');
+return new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'}).format(d);
+  }function draw(){
+let q=$('q').value.trim().toLowerCase();
+let rows=all.filter(e=>!q||(e.strLeague+' '+e.strHomeTeam+' '+e.strAwayTeam).toLowerCase().includes(q));
+if(!rows.length){$('list').innerHTML='<div class="msg">مفيش ماتشات مطابقة</div>';return}
+let html='',last='';
+rows.forEach(e=>{
+if(e.strLeague!=last){last=e.strLeague;html+='<div class="league">🏆 '+last+'</div>'}
+let st=status(e),hs=e.intHomeScore,aw=e.intAwayScore;
+let mid=(hs==null||aw==null)?'<div class="time">'+time(e)+'</div>':'<div class="score">'+hs+' - '+aw+'</div>';
+html+='<div class="match"><div class="team"><img src="'+(e.strHomeTeamBadge||'')+'" onerror="this.remove()">'+e.strHomeTeam+'</div><div class="mid">'+mid+'<div class="st '+(st[1]?'live':'')+'">'+st[0]+'</div></div><div class="team"><img src="'+(e.strAwayTeamBadge||'')+'" onerror="this.remove()">'+e.strAwayTeam+'</div></div>';
+});
+$('list').innerHTML=html;
+  }async function load(){
+[-1,0,1].forEach(i=>$('b'+i).className=i==off?'on':'');
+let d=cairoDate(off);
+$('dateTxt').textContent=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long'}).format(new Date(Date.now()+off*864e5))+' • بتوقيت مصر';
+$('list').innerHTML='<div class="msg">جاري تحميل الماتشات...</div>';
+try{
+let r=await fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer');
+let j=await r.json();all=j.events||[];
+all.sort((a,b)=>status(b)[1]-status(a)[1]||a.strLeague.localeCompare(b.strLeague)||(a.strTimestamp||'').localeCompare(b.strTimestamp||''));
+draw();
+}catch(e){$('list').innerHTML='<div class="msg">حصلت مشكلة في التحميل</div>'}
+}
+$('q').oninput=draw;load();
+setInterval(()=>{if(off==0)load()},60000);
+</script>
+</body>
+</html>
