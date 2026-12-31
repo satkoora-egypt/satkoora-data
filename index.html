@@ -54,3 +54,11 @@ document.getElementById("search").oninput=e=>show(e.target.value);
 </script>
 </body>
 </html>
+<script>
+document.body.style.paddingBottom='80px';
+let nav=document.createElement('div');
+nav.innerHTML='<a href="index.html" style="color:#22c55e">🏠<br>الرئيسية</a><a href="matches.html">⚽<br>المباريات</a><a href="channels.html">📺<br>القنوات</a><a href="frequencies.html">📡<br>الترددات</a>';
+nav.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#0f1c33;display:flex;justify-content:space-around;padding:10px 0;z-index:999;text-align:center;font-size:13px';
+nav.querySelectorAll('a').forEach(a=>{if(!a.style.color)a.style.color='#fff';a.style.textDecoration='none';a.style.lineHeight='1.6';});
+document.body.appendChild(nav);
+</script>
