@@ -2,65 +2,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تطبيقي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل المدارس</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0b1220;color:#fff;padding:16px 16px 150px}
-h1{text-align:center;color:#f5c542}
-.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.shortcuts button{border:0;border-radius:14px;padding:16px 4px;color:#fff;font-weight:bold}
-.shortcuts button:nth-child(1){background:#2563eb}
-.shortcuts button:nth-child(2){background:#16a34a}
-.shortcuts button:nth-child(3){background:#9333ea}
-.shortcuts button:nth-child(4){background:#ea580c}
-.orbit{position:relative;border:2px solid #f5c542;border-radius:18px;padding:22px;text-align:center;margin:16px 0;overflow:hidden}
-#mute{position:absolute;top:10px;left:10px;background:#1e293b;color:#fff;border:0;border-radius:50%;width:42px;height:42px}
-.gold{background:linear-gradient(90deg,#b8860b,#f5c542,#b8860b);color:#111;text-align:center;padding:10px;border-radius:10px;font-weight:bold}
-.card{background:#162033;border-radius:18px;padding:18px;margin-top:16px;text-align:center}
-.card p{line-height:1.8}
-button.action{background:#f5c542;border:0;border-radius:10px;padding:12px 20px;font-weight:bold;margin:5px}
-input{width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;text-align:center}
-.rights{position:fixed;bottom:58px;left:0;right:0;background:#111827;text-align:center;padding:10px;color:#f5c542;z-index:5}
-nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:#020617;display:flex;justify-content:space-around;align-items:center;z-index:6}
-nav button{background:none;border:0;color:#fff;font-size:15px}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6fb;color:#222}
+header{background:#1565c0;color:#fff;padding:30px 20px;text-align:center}
+header h1{margin:0 0 10px}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:14px;padding:20px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h2{color:#1565c0;margin-top:0}
+.btn{display:inline-block;background:#1565c0;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
 <body>
-<h1>أهلاً بيك</h1>
-<div class="shortcuts">
-<button>الرئيسية</button><button>الماتشات</button>
-<button>المفضلة</button><button>الشفرات</button>
-</div>
-<div class="orbit">
-<button id="mute" onclick="toggleMute()">🔊</button>
-<h2>المدار</h2><p>أهلاً بيك في التطبيق</p>
-</div>
-<div class="gold">الشريط الذهبي</div>
+<header>
+<h1>دليل المدارس</h1>
+<p>ابحث عن أفضل المدارس القريبة منك</p>
+</header>
+
+<div class="container">
 <div class="card">
-<h2>الماتش القادم</h2>
-<p>الخميس 31 ديسمبر 2026 - 08:00 مساءً بتوقيت القاهرة</p>
-<button class="action" onclick="copyText()">نسخ</button>
-<button class="action" onclick="toggleFav()" id="favBtn">☆ المفضلة</button>
+<h2>المدارس المتاحة</h2>
+<p>هنا هتظهر قائمة المدارس، وكل مدرسة ليها صفحتها ومعلوماتها.</p>
+<a class="btn" href="#">تصفح المدارس</a>
 </div>
+
 <div class="card">
-<h3>الشفرة الشخصية</h3>
-<input id="code" placeholder="اكتب الشفرة هنا">
-<button class="action" onclick="saveCode()">حفظ الشفرة</button>
-<p id="msg"></p>
+<h2>ليه تختارنا؟</h2>
+<p>معلومات واضحة عن المصروفات، العنوان، ووسائل التواصل لكل مدرسة.</p>
 </div>
-<div class="rights">حقوق التصميم محفوظة © 2026</div>
-<nav><button>الرئيسية</button><button>الماتشات</button><button>المفضلة</button><button>حسابي</button></nav>
-<script>
-let muted=localStorage.getItem('muted')==='1';
-function drawMute(){document.getElementById('mute').textContent=muted?'🔇':'🔊'}
-function toggleMute(){muted=!muted;localStorage.setItem('muted',muted?'1':'0');drawMute()}
-function copyText(){navigator.clipboard.writeText('الخميس 31 ديسمبر 2026 - 08:00 مساءً بتوقيت القاهرة');alert('تم النسخ')}
-function drawFav(){let f=localStorage.getItem('fav')==='1';document.getElementById('favBtn').textContent=f?'★ في المفضلة':'☆ المفضلة'}
-function toggleFav(){let f=localStorage.getItem('fav')==='1';localStorage.setItem('fav',f?'0':'1');drawFav()}
-function saveCode(){localStorage.setItem('myCode',document.getElementById('code').value);document.getElementById('msg').textContent='تم الحفظ'}
-document.getElementById('code').value=localStorage.getItem('myCode')||'';
-drawMute();drawFav();
-</script>
+
+<div class="card">
+<h2>تواصل معانا</h2>
+<p>لو عندك مدرسة وعاوز تضيفها للدليل، كلمنا وهنضيفها.</p>
+</div>
+</div>
+
+<footer>دليل المدارس © 2026</footer>
 </body>
 </html>
