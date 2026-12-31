@@ -97,5 +97,5 @@ const before=all.map(e=>e.idEvent).join(',');
 all.sort((a,b)=>status(b)[1]-status(a)[1]||rank(a)-rank(b)||(a.strLeague||'').localeCompare(b.strLeague||'')||(a.strTimestamp||'').localeCompare(b.strTimestamp||''));
 if(all.map(e=>e.idEvent).join(',')!==before)draw();
 },800);
-</script>/body>
+</script></body>
 </html>
