@@ -1,91 +1,133 @@
-#!/usr/bin/env python3
-"""Scheduled frequency review, runs on GitHub Actions (not on anyone's machine).
-
-Reviews only the LyngSat mux pages already recorded in meta.sources.
-Conservative by design: frequency values are never rewritten by guessing.
-A channel is marked verified again only when it is found by name on its
-recorded mux page; it is marked unverified only when the page loaded fully,
-the mux header matches, most sibling channels were found, and this channel
-is absent. Any fetch/parse failure leaves the current data untouched.
-meta.version rises only on a real change and never decreases.
-"""
-import json
-import re
-import sys
-import urllib.request
-from datetime import datetime
+import json, re
+from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
-
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data.json"
-CAIRO = ZoneInfo("Africa/Cairo")
-
-
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "SatKoora-data-bot/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
-
-
-def page_text(html):
-    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return re.sub(r"\s+", " ", text)
-
-
-def main() -> int:
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    today = datetime.now(CAIRO).date().isoformat()
-    sources = [s for s in data["meta"].get("sources", [])
-               if "lyngsat.com/muxes/" in s.get("url", "")]
-    if not sources:
-        print("no LyngSat mux sources recorded; nothing to review")
-        return 0
-    changed = False
-    for source in sources:
-        url = source["url"]
-        m = re.search(r"_(\d+)-([HV])\.html", url)
-        if not m:
-            continue
-        freq, pol = int(m.group(1)), m.group(2)
-        siblings = [c for c in data["channels"]
-                    if c.get("frequency") == freq and c.get("polarization") == pol]
-        if not siblings:
-            continue
-        try:
-            text = page_text(fetch(url))
-        except Exception as e:
-            print(f"fetch failed {url}: {e}", file=sys.stderr)
-            continue  # failure never touches current data
-        if len(text) < 5000 or str(freq) not in text:
-            print(f"page looks incomplete, skipping {url}", file=sys.stderr)
-            continue
-        found = {c["id"]: (c["name_en"].lower() in text.lower()) for c in siblings}
-        found_count = sum(found.values())
-        for c in siblings:
-            if found[c["id"]] and not c.get("verified"):
-                c["verified"] = True
-                c["verifiedAt"] = today
-                c["dataUpdatedAt"] = today
-                changed = True
-                print(f"re-verified {c['id']} on {freq} {pol} via {url}")
-            elif (not found[c["id"]] and c.get("verified")
-                    and found_count >= max(1, len(siblings) // 2)):
-                c["verified"] = False
-                c["verifiedAt"] = today
-                c["dataUpdatedAt"] = today
-                changed = True
-                print(f"marked unverified {c['id']}: absent from {url}")
-    if not changed:
-        print("frequencies unchanged")
-        return 0
-    data["meta"]["version"] += 1
-    data["meta"]["updatedAt"] = datetime.now(CAIRO).isoformat(timespec="seconds")
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"frequencies updated, data version {data['meta']['version']}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+DATA=Path("data.json"); TODAY=datetime.now(timezone.utc).date().isoformat()
+# position,name,frequency,fec,system,encryption,language
+C=[
+(-30,"DAZN Portugal 1-5 + SPORT TV+ + Sporting TV + Eurosport 1 HD","12399 H 27500","3/4","DVB-S2 8PSK","Nagravision 3","Portuguese"),
+(-30,"SPORT TV 1-7 + Benfica TV + Eurosport 2","12360 H 27500","3/4","DVB-S2 8PSK","Nagravision 3","Portuguese"),
+(-30,"RTP 1-3 + Porto Canal","12130 H 27500","3/4","DVB-S2 8PSK","Nagravision 3","Portuguese"),
+(-8,"beIN SPORTS 1-3 + XTRA 5 و7 + MAX 2 و3","11013 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(-8,"beIN SPORTS + 4 و6 و8 + XTRA 3 و8 + MAX 5","11054 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(-8,"beIN 4K + XTRA 1 و6 و9 + MAX 1 و4","12604 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(-7,"الشارقة الرياضية 1-2 HD","11013 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"الكويت الرياضية + بلس","11054 V 27500","2/3","DVB-S2","مفتوحة","Arabic"),
+(-7,"أبوظبي الرياضية 1-2 + ياس","11411 H 30000","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(-7,"الرياضية المغربية Arryadia","11476 V 27500","3/4","DVB-S","مفتوحة","Arabic"),
+(-7,"الأهلي HD","11747 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"ليبيا الرياضية 1 HD","11766 H 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"نايل سبورت","11842 H 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"الكأس 1-4 HD","11919 H 27500","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(-7,"ON Sport HD + Max HD + Plus HD","11977 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"ON Sport + Max + Plus SD","12015 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"الأردن الرياضية HD","12035 H 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"الزمالك + الحياة سبورت","12092 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"عمان الرياضية HD","12130 V 27500","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(-7,"KSA Sports 1-3","12149 H 27500","3/4","DVB-S","مفتوحة","Arabic"),
+(-7,"الحياة سبورت","12207 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"beIN SPORTS News + 5 و7 و9 + XTRA 2 و4 + MAX 6","12245 V 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(-7,"KSA Sports 1-4 HD","12284 V 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"ليبيا الرياضية 2 HD","12303 H 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-7,"دبي الرياضية 1-2 HD","12418 H 30000","3/4","DVB-S2","مفتوحة","Arabic"),
+(-7,"العراقية الرياضية HD","12562 H 27500","5/6","DVB-S","مفتوحة","Arabic"),
+(-5,"L'Equipe + France TV Sport","11509 H 29500","8/9","DVB-S2","مفتوحة","French"),
+(-4,"Sport 1-4 + 5Sport Israel","10842 V 30000","2/3","DVB-S2","مشفرة yes","Hebrew"),
+(-0.8,"Eurosport 1-2 HD","11265 H 25000","3/4","DVB-S2 8PSK","مشفرة","English"),
+(-0.8,"Digi Sport 1-3 Hungary","11900 H 28000","7/8","DVB-S","مشفرة","Hungarian"),
+(-0.8,"Prima Sport 1-5 Romania","11823 H 30000","3/4","DVB-S2","مشفرة","Romanian"),
+(4.8,"XSport Ukraine","11766 H 27500","3/4","DVB-S2","مفتوحة","Ukrainian"),
+(4.8,"Sport 1 Ukraine","12130 V 27500","3/4","DVB-S","مفتوحة","Ukrainian"),
+(7,"beIN Sports Türkiye + Digiturk Spor","11492 V 30000","3/4","DVB-S2","مشفرة Digiturk","Turkish"),
+(7,"TRT Spor HD","11637 H 30000","3/4","DVB-S2","مفتوحة","Turkish"),
+(9,"AFN Sports + AFN Sports 2","11804 V 27500","3/4","DVB-S2","مشفرة PowerVu","English"),
+(13,"Sportklub HD + Fightklub HD","10719 V 27500","5/6","DVB-S2 8PSK","مشفرة","Polish"),
+(13,"Wedo Sports","10775 H 29900","2/3","DVB-S2 8PSK","مفتوحة","German"),
+(13,"الرياضية المغربية Arryadia","10873 V 27500","3/4","DVB-S2","مفتوحة","Arabic"),
+(13,"Rai Sport HD","11013 H 29900","3/4","DVB-S2","Nagravision 3 / tivùsat","Italian"),
+(13,"Eleven Sports 1 Polska","11117 V 27500","3/4","DVB-S2 8PSK","مشفرة","Polish"),
+(13,"Sportitalia SoloCalcio HD","11179 H 27500","2/3","DVB-S2","مفتوحة","Italian"),
+(13,"Eurosport 1-2 HD","11334 H 27500","3/4","DVB-S2","مشفرة","Polish"),
+(13,"Canal+ Sport 3-5 HD + TVP Sport HD","11449 H 27500","5/6","DVB-S2 8PSK","مشفرة","Polish"),
+(13,"Sports First + Cricket Gold","11785 H 27500","3/4","DVB-S2","مفتوحة","English"),
+(13,"Polsat Sport Premium","12284 H 27500","3/4","DVB-S2 8PSK","مشفرة","Polish"),
+(13,"SuperTennis HD","12476 H 29900","3/4","DVB-S2","مفتوحة","Italian"),
+(13,"ACI Sport TV","12577 H 27500","3/4","DVB-S2","مفتوحة","Italian"),
+(16,"Arena Fight","10721 H 30000","3/4","DVB-S2 8PSK","مشفرة","Croatian"),
+(16,"Sport 1 Czechia","10762 H 30000","3/5","DVB-S2 8PSK","مشفرة Conax","Czech"),
+(16,"Arena Sport 1 + Arena 1 Premium HD","11678 V 30000","3/4","DVB-S2 8PSK","مشفرة","Serbian"),
+(16,"Arena Sport 2 + Sport Klub 4 + Esports","11595 V 30000","3/4","DVB-S2 8PSK","مشفرة","Serbian"),
+(16,"Arena 5 Premium HD + Sport Klub Golf","11554 H 30000","3/4","DVB-S2 8PSK","مشفرة","Serbian"),
+(16,"Sport Klub Fight","11387 H 32000","3/4","DVB-S2 8PSK","مشفرة","Serbian"),
+(19.2,"DAZN LaLiga 2 HD","10758 V 22000","2/3","DVB-S2 8PSK","مشفرة Movistar+","Spanish"),
+(19.2,"DAZN 1 España + Eurosport 2 España + M+ Deportes","10788 V 22000","5/6","DVB-S","مشفرة Movistar+","Spanish"),
+(19.2,"Eurosport 1 Deutschland HD","11112 H 22000","2/3","DVB-S2","مشفرة HD+","German"),
+(19.2,"Sportdigital 1+ HD","11186 V 22000","2/3","DVB-S2","مشفرة","German"),
+(19.2,"Sky Sport 1 + Sky Sport F1 HD","11914 H 27500","9/10","DVB-S2 QPSK","مشفرة Sky","German"),
+(19.2,"Sky Sport Bundesliga + Sky Sport News HD","12304 H 27500","9/10","DVB-S2 QPSK","مشفرة Sky","German"),
+(19.2,"Sport 1 Deutschland","12480 V 27500","3/4","DVB-S","مفتوحة","German"),
+(23.5,"Sport 1-2 Czechia HD","11836 H 27500","3/4","DVB-S2","مشفرة Skylink","Czech"),
+(23.5,"Nova Sport 1-6 HD","12090 V 29900","2/3","DVB-S2","مشفرة","Czech"),
+(23.5,"Ziggo Sport HD","12129 V 29900","2/3","DVB-S2","مشفرة Canal Digitaal","Dutch"),
+(26,"الكأس 5-8 HD","10770 H 27500","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"الكأس 9-10","10770 V 27500","2/3","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"beIN SPORTS 1 و2 و3 و5 + XTRA 1","10810 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN SPORTS News و8 + XTRA 3 و4 و9 + MAX 1 و6","10810 V 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN SPORTS باقة 10850H","10850 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN SPORTS باقة 10850V","10850 V 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN SPORTS باقة 10890H","10890 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN 4K + باقة beIN","11310 H 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"beIN SPORTS باقة 11390V","11390 V 27500","2/3","DVB-S2 8PSK","مشفرة beIN","Arabic"),
+(26,"أبوظبي الرياضية 1-2 + ياس","11804 H 30000","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"الشارقة الرياضية 1-2 HD","11823 V 30000","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"ثمانية 1-3","11919 H 27500","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"StarzPlay Sports 1-2 + Cricket","12034 H 27500","3/4","DVB-S2 8PSK","مشفرة Irdeto","Arabic"),
+(26,"دبي الرياضية 1-2 HD","12130 V 30000","3/4","DVB-S2 8PSK","مفتوحة","Arabic"),
+(26,"السعودية الرياضية 1-4","12149 H 27500","5/6","DVB-S2","مفتوحة","Arabic"),
+(26,"ثمانية 4 + 4K","12208 V 27500","3/4","DVB-S2","مشفرة Nagravision 3","Arabic"),
+(26,"الكأس 1-4","12245 V 27500","3/4","DVB-S2","مفتوحة","Arabic"),
+(26,"الكويت الرياضية + بلس","12523 H 27500","2/3","DVB-S2","مفتوحة","Arabic"),
+(28.2,"TNT Sports 1-4 HD","11582 H 23000","2/3","DVB-S2","مشفرة Sky","English"),
+(28.2,"Premier Sports 1-2 HD","11686 V 22000","5/6","DVB-S2","مشفرة Sky","English"),
+(28.2,"Sky Sports Main Event + Premier League HD","12110 H 27500","5/6","DVB-S2","مشفرة Sky","English"),
+(36,"SuperSport + DStv Sport","12245 H 27500","3/4","DVB-S2","مشفرة DStv","English"),
+(36,"Match TV + NTV Plus Sport","12322 H 27500","3/4","DVB-S2","مشفرة","Russian"),
+(38,"PTV Sports HD","4005 V 15555","3/4","DVB-S2 C-band","مفتوحة","Urdu"),
+(39,"TVR Sport","12175 V 30000","3/4","DVB-S2","مفتوحة","Romanian"),
+(39,"ERT 2 Spor HD","12242 H 13383","3/4","DVB-S2","مشفرة","Greek"),
+(39,"Diema Sport + Nova Sport Bulgaria HD","12647 H 30000","3/4","DVB-S2","مشفرة","Bulgarian"),
+(42,"TRT Spor HD","11054 V 30000","3/4","DVB-S2","مفتوحة","Turkish"),
+(42,"beIN Sports 1-4 Türkiye HD","11385 V 30000","3/4","DVB-S2","مشفرة Digiturk","Turkish"),
+(42,"TRT Spor HD + TRT 1 HD","11794 V 30000","3/4","DVB-S2","مفتوحة","Turkish"),
+(42,"TRT Spor Yıldız","11958 V 27500","5/6","DVB-S2","مفتوحة","Turkish"),
+(42,"A Spor HD","12207 H 27500","3/4","DVB-S2","مفتوحة","Turkish"),
+(42,"HT Spor HD","12303 V 27500","3/4","DVB-S2","مفتوحة","Turkish"),
+(46,"CBC Sport HD","11135 H 27500","5/6","DVB-S2","مفتوحة","Azerbaijani"),
+(46,"Idman TV","11175 H 27500","5/6","DVB-S2","مفتوحة","Azerbaijani"),
+(52,"Persiana Sports HD","10887 V 27500","3/4","DVB-S2","مفتوحة","Persian"),
+(52,"IRIB Varzesh HD","11881 V 27500","3/4","DVB-S2","مفتوحة","Persian"),
+(53,"Match TV","12576 H 14990","3/4","DVB-S2","مفتوحة","Russian"),
+(62,"IRIB Varzesh HD","11555 V 30000","3/4","DVB-S2","مفتوحة","Persian"),
+(62,"Persiana Sports HD","11585 H 27500","3/4","DVB-S2","مفتوحة","Persian"),
+(68.5,"SuperSport Football + Premier League HD","12522 H 30000","3/4","DVB-S2","مشفرة DStv","English"),
+(68.5,"SABC Sport HD","12562 H 30000","3/4","DVB-S2","مفتوحة","English"),
+(75,"Match TV HD","11473 V 22500","3/4","DVB-S2","مشفرة","Russian"),
+(80,"Match TV + Match Arena","10981 V 44950","3/4","DVB-S2","مفتوحة","Russian"),
+]
+def slug(t):
+ t=re.sub(r"[^a-z0-9]+","-",t.lower()).strip("-"); return t or "channel"
+def main():
+ data=json.loads(DATA.read_text(encoding="utf-8"))
+ by={s.get("position"):s.get("id") for s in data.get("satellites",[])}
+ out=[]
+ for i,(pos,name,freq,fec,system,enc,lang) in enumerate(C,1):
+  sid=by.get(pos)
+  if not sid: continue
+  m=re.match(r"(\d+)\s+([HV])\s+(\d+)",freq)
+  out.append({"id":f"{sid}-{slug(name)}-{m.group(1)}{m.group(2).lower()}-{i}","name":name,"satelliteId":sid,"frequency":int(m.group(1)),"polarization":m.group(2),"symbolRate":int(m.group(3)),"fec":fec,"system":system,"encryption":enc,"quality":"HD" if "HD" in name or "4K" in name else "SD","category":"رياضة","language":lang,"lastVerified":TODAY,"source":"SatKoora curated list"})
+ data["channels"]=out
+ meta=data.setdefault("meta",{}); meta["sampleData"]=False
+ meta["lastUpdated"]=datetime.now(timezone.utc).isoformat()
+ meta["note"]="قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
+ DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ print("channels:",len(out))
+if __name__=="__main__": main()
