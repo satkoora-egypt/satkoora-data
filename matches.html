@@ -119,5 +119,36 @@ draw();
 let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()=='بكره');
 if(b){let n=b.cloneNode(true);n.textContent='بعد بكره';n.classList.remove('on','active');n.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on','active'));n.classList.add('on','active');go(2);};b.after(n);}
 load();
+</script<script>
+draw=function(){
+if(!all.length){$('list').innerHTML='<div class="msg">لا توجد مباريات</div>';return;}
+let h='',last='';
+all.forEach(e=>{
+if(e.strLeague!=last){last=e.strLeague;h+='<div style="background:#1b2a4a;color:#fff;padding:10px 14px;font-weight:bold;border-radius:10px;margin:14px 0 8px">'+last+'</div>';}
+let t=new Date(e.strTimestamp.replace(' ','T')+'Z').toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+let mid=e.strStatus=='LIVE'?'<b style="color:red">'+e.intHomeScore+' - '+e.intAwayScore+'<br>مباشر</b>':e.strStatus=='FT'?'<b>'+e.intHomeScore+' - '+e.intAwayScore+'<br>انتهت</b>':'<b>'+t+'</b>';
+h+='<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;padding:12px;border-radius:10px;margin:6px 0;text-align:center"><div style="flex:1">'+e.strHomeTeam+'</div><div style="min-width:90px">'+mid+'</div><div style="flex:1">'+e.strAwayTeam+'</div></div>';
+});
+$('list').innerHTML=h;
+};
+load=async function(){
+let d=cairoDate(off).replaceAll('-','');
+$('list').innerHTML='<div class="msg">بيحمل ماتشات العالم...</div>';
+try{
+let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d+'&limit=1000');
+let j=await r.json(),lg={};(j.leagues||[]).forEach(x=>lg[x.id]=x.name);
+all=(j.events||[]).map(e=>{
+let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),st=c.status.type.state;
+let m=e.uid.match(/l:(\d+)/);
+return{strLeague:(m&&lg[m[1]])||'مباريات اليوم',strHomeTeam:h.team.displayName,strAwayTeam:a.team.displayName,intHomeScore:st=='pre'?null:h.score,intAwayScore:st=='pre'?null:a.score,strStatus:st=='post'?'FT':st=='in'?'LIVE':'NS',strTimestamp:e.date.slice(0,19).replace('T',' ')};
+});
+const P=['Egyptian','Premier League','LaLiga','Serie A','Bundesliga','Ligue 1','Champions League','Europa League','Saudi','Moroccan','Tunisian','Algerian'];
+const rank=e=>{let i=P.findIndex(p=>e.strLeague.includes(p));return i<0?99:i};
+const live=e=>e.strStatus=='LIVE'?0:e.strStatus=='NS'?1:2;
+all.sort((a,b)=>live(a)-live(b)||rank(a)-rank(b)||a.strLeague.localeCompare(b.strLeague)||a.strTimestamp.localeCompare(b.strTimestamp));
+draw();
+}catch(err){$('list').innerHTML='<div class="msg">'+err.message+'</div>';}
+};
+load();
 </script></body>
 </html>
