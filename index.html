@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سات كورة</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1220;color:#fff;margin:0;padding:16px}
+h1{text-align:center;color:#22c55e;margin:8px 0}
+.sub{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#1e293b;color:#fff;font-size:16px}
+.tabs button.on{background:#22c55e;color:#06240f;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111c30;color:#fff;margin-bottom:10px;box-sizing:border-box;font-size:16px}
+.card{background:#16233c;border:1px solid #263650;border-radius:16px;padding:14px;margin-bottom:10px}
+.title{font-size:18px;font-weight:bold}
+.meta{color:#a8b6cc;font-size:14px;line-height:1.9}
+.freq{font-size:22px;font-weight:bold;color:#facc15;direction:ltr;text-align:right}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;background:#14532d;color:#86efac}
+.badge.enc{background:#450a0a;color:#fca5a5}
+.teams{font-size:19px;font-weight:bold;text-align:center;line-height:1.7}
+.time{text-align:center;color:#facc15;font-weight:bold}
+label{display:block;margin-bottom:12px;color:#cbd5e1}
+</style>
+</head>
+<body>
+<h1>⚽ سات كورة</h1>
+<div class="sub" id="updated">جاري تحميل البيانات...</div>
+<div class="tabs">
+<button id="t-matches" class="on" onclick="show('matches')">الماتشات</button>
+<button id="t-channels" onclick="show('channels')">القنوات</button>
+<button id="t-sats" onclick="show('sats')">الأقمار</button>
+</div>
+<div id="matches"></div>
+<div id="channels" style="display:none">
+<input id="q" placeholder="ابحث عن قناة..." oninput="drawChannels()">
+<select id="satFilter" onchange="drawChannels()"></select>
+<label><input type="checkbox" id="freeOnly" style="width:auto" onchange="drawChannels()"> القنوات المجانية بس</label>
+<div id="channelList"></div>
+</div>
+<div id="sats" style="display:none"></div>
+<script>
+let D=null;
+const $=id=>document.getElementById(id);
+function show(x){
+['matches','channels','sats'].forEach(k=>{
+$(k).style.display=k===x?'block':'none';
+$('t-'+k).className=k===x?'on':'';
+});
+}
+function satName(id){const s=(D.satellites||[]).find(s=>s.id===id);return s?s.name_ar:id;}
+function drawMatches(){
+const arr=Object.values(D).find(v=>Array.isArray(v)&&v[0]&&v[0].kickoff)||[];
+$('matches').innerHTML=arr.length?arr.map(m=>{
+const d=new Date(m.kickoff);
+const when=d.toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const chans=(m.channelIds||[]).map(id=>{const c=D.channels.find(c=>c.id===id);return c?c.name_ar:id;}).join('، ');
+return `<div class="card"><div class="meta" style="text-align:center">${m.league_ar||''}</div>
+<div class="teams">${m.home_ar} × ${m.away_ar
