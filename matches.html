@@ -150,5 +150,31 @@ draw();
 }catch(err){$('list').innerHTML='<div class="msg">'+err.message+'</div>';}
 };
 load();
+</script><script>
+async function myLoad(){
+let d=cairoDate(off).replaceAll('-','');
+try{
+let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d+'&limit=1000');
+let j=await r.json(),lg={};(j.leagues||[]).forEach(x=>lg[x.id]=x.name);
+let ev=(j.events||[]).map(e=>{
+let c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),st=c.status.type.state,m=e.uid.match(/l:(\d+)/);
+return{lg:(m&&lg[m[1]])||'مباريات اليوم',h:h.team.displayName,a:a.team.displayName,hs:h.score,as:a.score,st:st,ts:e.date};
+});
+const P=['Egyptian','Premier League','LaLiga','Serie A','Bundesliga','Ligue 1','Champions League','Europa League','Saudi','Moroccan','Tunisian','Algerian'];
+const rank=e=>{let i=P.findIndex(p=>e.lg.includes(p));return i<0?99:i};
+const live=e=>e.st=='in'?0:e.st=='pre'?1:2;
+ev.sort((a,b)=>live(a)-live(b)||rank(a)-rank(b)||a.lg.localeCompare(b.lg)||a.ts.localeCompare(b.ts));
+let html='',last='';
+ev.forEach(e=>{
+if(e.lg!=last){last=e.lg;html+='<div style="background:#1b2a4a;color:#fff;padding:10px 14px;font-weight:bold;border-radius:10px;margin:14px 0 8px">'+last+'</div>';}
+let t=new Date(e.ts).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'});
+let mid=e.st=='in'?'<b style="color:red">'+e.hs+' - '+e.as+'<br>مباشر</b>':e.st=='post'?'<b>'+e.hs+' - '+e.as+'<br>انتهت</b>':'<b>'+t+'</b>';
+html+='<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;padding:12px;border-radius:10px;margin:6px 0;text-align:center"><div style="flex:1">'+e.h+'</div><div style="min-width:90px">'+mid+'</div><div style="flex:1">'+e.a+'</div></div>';
+});
+document.getElementById('list').innerHTML=html||'<div class="msg">لا توجد مباريات</div>';
+}catch(err){document.getElementById('list').innerHTML='<div class="msg">'+err.message+'</div>';}
+}
+myLoad();setInterval(myLoad,60000);
+document.addEventListener('click',function(e){if(e.target.tagName=='BUTTON')setTimeout(myLoad,300);});
 </script></body>
 </html>
