@@ -2,58 +2,65 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سات كورة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيقي</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#0b1220;color:#fff;margin:0;padding:16px}
-h1{text-align:center;color:#22c55e;margin:8px 0}
-.sub{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:16px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#1e293b;color:#fff;font-size:16px}
-.tabs button.on{background:#22c55e;color:#06240f;font-weight:bold}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111c30;color:#fff;margin-bottom:10px;box-sizing:border-box;font-size:16px}
-.card{background:#16233c;border:1px solid #263650;border-radius:16px;padding:14px;margin-bottom:10px}
-.title{font-size:18px;font-weight:bold}
-.meta{color:#a8b6cc;font-size:14px;line-height:1.9}
-.freq{font-size:22px;font-weight:bold;color:#facc15;direction:ltr;text-align:right}
-.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;background:#14532d;color:#86efac}
-.badge.enc{background:#450a0a;color:#fca5a5}
-.teams{font-size:19px;font-weight:bold;text-align:center;line-height:1.7}
-.time{text-align:center;color:#facc15;font-weight:bold}
-label{display:block;margin-bottom:12px;color:#cbd5e1}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1220;color:#fff;padding:16px 16px 150px}
+h1{text-align:center;color:#f5c542}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.shortcuts button{border:0;border-radius:14px;padding:16px 4px;color:#fff;font-weight:bold}
+.shortcuts button:nth-child(1){background:#2563eb}
+.shortcuts button:nth-child(2){background:#16a34a}
+.shortcuts button:nth-child(3){background:#9333ea}
+.shortcuts button:nth-child(4){background:#ea580c}
+.orbit{position:relative;border:2px solid #f5c542;border-radius:18px;padding:22px;text-align:center;margin:16px 0;overflow:hidden}
+#mute{position:absolute;top:10px;left:10px;background:#1e293b;color:#fff;border:0;border-radius:50%;width:42px;height:42px}
+.gold{background:linear-gradient(90deg,#b8860b,#f5c542,#b8860b);color:#111;text-align:center;padding:10px;border-radius:10px;font-weight:bold}
+.card{background:#162033;border-radius:18px;padding:18px;margin-top:16px;text-align:center}
+.card p{line-height:1.8}
+button.action{background:#f5c542;border:0;border-radius:10px;padding:12px 20px;font-weight:bold;margin:5px}
+input{width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;text-align:center}
+.rights{position:fixed;bottom:58px;left:0;right:0;background:#111827;text-align:center;padding:10px;color:#f5c542;z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:#020617;display:flex;justify-content:space-around;align-items:center;z-index:6}
+nav button{background:none;border:0;color:#fff;font-size:15px}
 </style>
 </head>
 <body>
-<h1>⚽ سات كورة</h1>
-<div class="sub" id="updated">جاري تحميل البيانات...</div>
-<div class="tabs">
-<button id="t-matches" class="on" onclick="show('matches')">الماتشات</button>
-<button id="t-channels" onclick="show('channels')">القنوات</button>
-<button id="t-sats" onclick="show('sats')">الأقمار</button>
+<h1>أهلاً بيك</h1>
+<div class="shortcuts">
+<button>الرئيسية</button><button>الماتشات</button>
+<button>المفضلة</button><button>الشفرات</button>
 </div>
-<div id="matches"></div>
-<div id="channels" style="display:none">
-<input id="q" placeholder="ابحث عن قناة..." oninput="drawChannels()">
-<select id="satFilter" onchange="drawChannels()"></select>
-<label><input type="checkbox" id="freeOnly" style="width:auto" onchange="drawChannels()"> القنوات المجانية بس</label>
-<div id="channelList"></div>
+<div class="orbit">
+<button id="mute" onclick="toggleMute()">🔊</button>
+<h2>المدار</h2><p>أهلاً بيك في التطبيق</p>
 </div>
-<div id="sats" style="display:none"></div>
+<div class="gold">الشريط الذهبي</div>
+<div class="card">
+<h2>الماتش القادم</h2>
+<p>الخميس 31 ديسمبر 2026 - 08:00 مساءً بتوقيت القاهرة</p>
+<button class="action" onclick="copyText()">نسخ</button>
+<button class="action" onclick="toggleFav()" id="favBtn">☆ المفضلة</button>
+</div>
+<div class="card">
+<h3>الشفرة الشخصية</h3>
+<input id="code" placeholder="اكتب الشفرة هنا">
+<button class="action" onclick="saveCode()">حفظ الشفرة</button>
+<p id="msg"></p>
+</div>
+<div class="rights">حقوق التصميم محفوظة © 2026</div>
+<nav><button>الرئيسية</button><button>الماتشات</button><button>المفضلة</button><button>حسابي</button></nav>
 <script>
-let D=null;
-const $=id=>document.getElementById(id);
-function show(x){
-['matches','channels','sats'].forEach(k=>{
-$(k).style.display=k===x?'block':'none';
-$('t-'+k).className=k===x?'on':'';
-});
-}
-function satName(id){const s=(D.satellites||[]).find(s=>s.id===id);return s?s.name_ar:id;}
-function drawMatches(){
-const arr=Object.values(D).find(v=>Array.isArray(v)&&v[0]&&v[0].kickoff)||[];
-$('matches').innerHTML=arr.length?arr.map(m=>{
-const d=new Date(m.kickoff);
-const when=d.toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
-const chans=(m.channelIds||[]).map(id=>{const c=D.channels.find(c=>c.id===id);return c?c.name_ar:id;}).join('، ');
-return `<div class="card"><div class="meta" style="text-align:center">${m.league_ar||''}</div>
-<div class="teams">${m.home_ar} × ${m.away_ar
+let muted=localStorage.getItem('muted')==='1';
+function drawMute(){document.getElementById('mute').textContent=muted?'🔇':'🔊'}
+function toggleMute(){muted=!muted;localStorage.setItem('muted',muted?'1':'0');drawMute()}
+function copyText(){navigator.clipboard.writeText('الخميس 31 ديسمبر 2026 - 08:00 مساءً بتوقيت القاهرة');alert('تم النسخ')}
+function drawFav(){let f=localStorage.getItem('fav')==='1';document.getElementById('favBtn').textContent=f?'★ في المفضلة':'☆ المفضلة'}
+function toggleFav(){let f=localStorage.getItem('fav')==='1';localStorage.setItem('fav',f?'0':'1');drawFav()}
+function saveCode(){localStorage.setItem('myCode',document.getElementById('code').value);document.getElementById('msg').textContent='تم الحفظ'}
+document.getElementById('code').value=localStorage.getItem('myCode')||'';
+drawMute();drawFav();
+</script>
+</body>
+</html>
