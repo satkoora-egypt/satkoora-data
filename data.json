@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 11,
-    "updatedAt": "2027-01-01T00:03:51+02:00",
+    "version": 12,
+    "updatedAt": "2027-01-01T15:45:16+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-01T12:33:20.721478+00:00",
+    "lastUpdated": "2027-01-01T13:45:17.461837+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,14 +1817,14 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2573450",
-      "home_ar": "Abha",
-      "home_en": "Abha",
-      "away_ar": "Al-Fateh",
-      "away_en": "Al-Fateh",
+      "id": "tsdb-2573452",
+      "home_ar": "Neom",
+      "home_en": "Neom",
+      "away_ar": "Al-Ahli",
+      "away_en": "Al-Ahli",
       "tournament_ar": "الدوري السعودي",
       "tournament_en": "Saudi Pro League",
-      "kickoff": "2027-01-01T14:50:00+02:00",
+      "kickoff": "2027-01-01T16:00:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-01",
       "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-01"
