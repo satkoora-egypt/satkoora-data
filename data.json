@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 13,
-    "updatedAt": "2027-01-01T16:38:20+02:00",
+    "version": 14,
+    "updatedAt": "2027-01-01T18:34:34+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-01T15:37:44.861868+00:00",
+    "lastUpdated": "2027-01-01T16:34:36.123425+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,19 +1817,6 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2573449",
-      "home_ar": "Al-Nassr",
-      "home_en": "Al-Nassr",
-      "away_ar": "Al-Hilal",
-      "away_en": "Al-Hilal",
-      "tournament_ar": "الدوري السعودي",
-      "tournament_en": "Saudi Pro League",
-      "kickoff": "2027-01-01T18:30:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-01",
-      "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-01"
-    },
-    {
       "id": "tsdb-2494187",
       "home_ar": "Leeds United",
       "home_en": "Leeds United",
@@ -1867,6 +1854,19 @@
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-01",
       "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-01"
+    },
+    {
+      "id": "tsdb-2573445",
+      "home_ar": "Al-Faisaly",
+      "home_en": "Al-Faisaly",
+      "away_ar": "Al-Riyadh",
+      "away_en": "Al-Riyadh",
+      "tournament_ar": "الدوري السعودي",
+      "tournament_en": "Saudi Pro League",
+      "kickoff": "2027-01-02T15:30:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-01",
+      "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-01"
     },
     {
       "id": "tsdb-2489592",
