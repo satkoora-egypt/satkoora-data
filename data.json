@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 14,
-    "updatedAt": "2027-01-01T18:34:34+02:00",
+    "version": 15,
+    "updatedAt": "2027-01-01T22:01:53+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-01T19:18:43.422670+00:00",
+    "lastUpdated": "2027-01-01T20:01:55.443032+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,19 +1817,6 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2494187",
-      "home_ar": "Leeds United",
-      "home_en": "Leeds United",
-      "away_ar": "Everton",
-      "away_en": "Everton",
-      "tournament_ar": "الدوري الإنجليزي",
-      "tournament_en": "Premier League",
-      "kickoff": "2027-01-01T22:00:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-01",
-      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-01"
-    },
-    {
       "id": "tsdb-2482298",
       "home_ar": "Cagliari",
       "home_en": "Cagliari",
@@ -1838,6 +1825,19 @@
       "tournament_ar": "الدوري الإيطالي",
       "tournament_en": "Serie A",
       "kickoff": "2027-01-02T13:30:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-01",
+      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-01"
+    },
+    {
+      "id": "tsdb-2494185",
+      "home_ar": "Brighton and Hove Albion",
+      "home_en": "Brighton and Hove Albion",
+      "away_ar": "مانشستر يونايتد",
+      "away_en": "Manchester United",
+      "tournament_ar": "الدوري الإنجليزي",
+      "tournament_en": "Premier League",
+      "kickoff": "2027-01-02T14:30:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-01",
       "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-01"
