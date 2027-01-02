@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 18,
-    "updatedAt": "2027-01-02T15:16:48+02:00",
+    "version": 19,
+    "updatedAt": "2027-01-02T16:01:39+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-02T13:16:50.774244+00:00",
+    "lastUpdated": "2027-01-02T14:01:42.391134+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,30 +1817,17 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2573445",
-      "home_ar": "Al-Faisaly",
-      "home_en": "Al-Faisaly",
-      "away_ar": "Al-Riyadh",
-      "away_en": "Al-Riyadh",
+      "id": "tsdb-2573453",
+      "home_ar": "Al-Diriyah",
+      "home_en": "Al-Diriyah",
+      "away_ar": "Al-Shabab",
+      "away_en": "Al-Shabab",
       "tournament_ar": "الدوري السعودي",
       "tournament_en": "Saudi Pro League",
-      "kickoff": "2027-01-02T15:30:00+02:00",
+      "kickoff": "2027-01-02T16:55:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-02",
       "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-02"
-    },
-    {
-      "id": "tsdb-2482302",
-      "home_ar": "Fiorentina",
-      "home_en": "Fiorentina",
-      "away_ar": "Lazio",
-      "away_en": "Lazio",
-      "tournament_ar": "الدوري الإيطالي",
-      "tournament_en": "Serie A",
-      "kickoff": "2027-01-02T16:00:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
-      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
     },
     {
       "id": "tsdb-2494181",
@@ -1877,6 +1864,19 @@
       "tournament_ar": "الدوري الفرنسي",
       "tournament_en": "Ligue 1",
       "kickoff": "2027-01-02T18:00:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
+      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
+    },
+    {
+      "id": "tsdb-2482300",
+      "home_ar": "Roma",
+      "home_en": "Roma",
+      "away_ar": "Frosinone",
+      "away_en": "Frosinone",
+      "tournament_ar": "الدوري الإيطالي",
+      "tournament_en": "Serie A",
+      "kickoff": "2027-01-02T19:00:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
       "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
