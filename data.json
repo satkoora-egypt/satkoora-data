@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 24,
-    "updatedAt": "2027-01-02T19:24:22+02:00",
+    "version": 25,
+    "updatedAt": "2027-01-02T19:53:10+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-02T17:24:24.914270+00:00",
+    "lastUpdated": "2027-01-02T17:53:12.917754+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,32 +1817,6 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2494180",
-      "home_ar": "Bournemouth",
-      "home_en": "Bournemouth",
-      "away_ar": "Aston Villa",
-      "away_en": "Aston Villa",
-      "tournament_ar": "الدوري الإنجليزي",
-      "tournament_en": "Premier League",
-      "kickoff": "2027-01-02T19:30:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
-      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
-    },
-    {
-      "id": "tsdb-2506346",
-      "home_ar": "Real Sociedad",
-      "home_en": "Real Sociedad",
-      "away_ar": "Osasuna",
-      "away_en": "Osasuna",
-      "tournament_ar": "الدوري الإسباني",
-      "tournament_en": "La Liga",
-      "kickoff": "2027-01-02T19:30:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
-      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
-    },
-    {
       "id": "tsdb-2482307",
       "home_ar": "Monza",
       "home_en": "Monza",
@@ -1856,6 +1830,19 @@
       "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
     },
     {
+      "id": "tsdb-2506343",
+      "home_ar": "Espanyol",
+      "home_en": "Espanyol",
+      "away_ar": "برشلونة",
+      "away_en": "Barcelona",
+      "tournament_ar": "الدوري الإسباني",
+      "tournament_en": "La Liga",
+      "kickoff": "2027-01-02T22:00:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
+      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
+    },
+    {
       "id": "tsdb-2489589",
       "home_ar": "Monaco",
       "home_en": "Monaco",
@@ -1864,6 +1851,19 @@
       "tournament_ar": "الدوري الفرنسي",
       "tournament_en": "Ligue 1",
       "kickoff": "2027-01-02T22:00:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
+      "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
+    },
+    {
+      "id": "tsdb-2494183",
+      "home_ar": "تشيلسي",
+      "home_en": "Chelsea",
+      "away_ar": "Newcastle United",
+      "away_en": "Newcastle United",
+      "tournament_ar": "الدوري الإنجليزي",
+      "tournament_en": "Premier League",
+      "kickoff": "2027-01-03T16:00:00+02:00",
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل beIN SPORTS الرسمي عند مراجعة 2027-01-02",
       "broadcastSource_en": "Unverified: match not found in the official beIN SPORTS guide when checked 2027-01-02"
