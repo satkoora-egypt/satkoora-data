@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "SatKoora | سات كورة",
-    "version": 22,
-    "updatedAt": "2027-01-02T18:21:53+02:00",
+    "version": 23,
+    "updatedAt": "2027-01-02T18:58:47+02:00",
     "updateUrl": "https://raw.githubusercontent.com/satkoora-egypt/satkoora-data/main/data.json",
     "sampleData": false,
     "note_ar": "قنوات هسباسات 30 غرب وقنوات MBC على نايل سات محدثة من مصادر مذكورة في meta.sources بتاريخ 2026-12-31. باقي القنوات والماتشات بيانات بداية تجريبية غير مؤكدة وتحتاج مراجعة قبل النشر الرسمي.",
@@ -60,7 +60,7 @@
         "sourceUpdatedAt": "2026-12-29"
       }
     ],
-    "lastUpdated": "2027-01-02T16:21:56.723653+00:00",
+    "lastUpdated": "2027-01-02T16:58:50.327431+00:00",
     "note": "قنوات رياضية على جميع الأقمار، مجمعة حسب التردد."
   },
   "satellites": [
@@ -1817,19 +1817,6 @@
   ],
   "matches": [
     {
-      "id": "tsdb-2573446",
-      "home_ar": "Al-Qadsiah",
-      "home_en": "Al-Qadsiah",
-      "away_ar": "Al-Khaleej",
-      "away_en": "Al-Khaleej",
-      "tournament_ar": "الدوري السعودي",
-      "tournament_en": "Saudi Pro League",
-      "kickoff": "2027-01-02T18:30:00+02:00",
-      "channelIds": [],
-      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-02",
-      "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-02"
-    },
-    {
       "id": "tsdb-2482300",
       "home_ar": "Roma",
       "home_en": "Roma",
@@ -1893,6 +1880,19 @@
       "channelIds": [],
       "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل ON Sport الرسمي عند مراجعة 2027-01-02",
       "broadcastSource_en": "Unverified: match not found in the official ON Sport guide when checked 2027-01-02"
+    },
+    {
+      "id": "tsdb-2573459",
+      "home_ar": "Al-Fayha",
+      "home_en": "Al-Fayha",
+      "away_ar": "Neom",
+      "away_en": "Neom",
+      "tournament_ar": "الدوري السعودي",
+      "tournament_en": "Saudi Pro League",
+      "kickoff": "2027-01-07T15:35:00+02:00",
+      "channelIds": [],
+      "broadcastSource_ar": "غير مؤكد: لم تظهر المباراة في دليل SSC الرسمي عند مراجعة 2027-01-02",
+      "broadcastSource_en": "Unverified: match not found in the official SSC guide when checked 2027-01-02"
     },
     {
       "id": "tsdb-2508857",
